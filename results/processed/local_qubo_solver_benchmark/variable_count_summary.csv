@@ -1,0 +1,6 @@
+group,instance_count,attempt_count,total_reads,feasible_attempt_rate,feasible_read_rate,exact_attempt_count,exact_attempt_rate,exact_instance_count,exact_instance_rate,attempt_median_relative_energy_gap_pct,attempt_p95_relative_energy_gap_pct,best_instance_median_relative_energy_gap_pct,best_instance_p95_relative_energy_gap_pct,best_instance_max_relative_energy_gap_pct,attempt_median_decoded_gap_pct,attempt_p95_decoded_gap_pct,best_instance_median_decoded_gap_pct,best_instance_p95_decoded_gap_pct,median_sampling_ms,p95_sampling_ms,median_exact_solver_ms,p95_exact_solver_ms
+6,24,120,6000,1,1,120,1,24,1,0,0,0,0,0,0,0,0,0,14.0854,17.14079,0.3395,0.795
+9,24,120,6000,1,1,104,0.86666667,24,1,0,5.838354,0,0,0,0,7.4148767,0,0,20.9871,24.961115,3.121,3.267
+12,24,120,6000,1,1,62,0.51666667,22,0.91666667,0,12.4132785,0,2.60382115,3.910782,0,15.48514851,0,0,27.5152505,31.71892,32.392,33.148
+15,24,120,6000,1,1,29,0.24166667,19,0.79166667,1.2603485,11.94404365,0,1.2091786,5.120553,0.19027375,20.65136612,0,0,34.83755,38.57655,345.4475,356.263
+18,24,120,6000,1,1,14,0.11666667,12,0.5,2.675504,41.64214675,0.0450455,4.20144865,37.960798,1.03451544,28.99587032,-0.26306114,2.07504279,41.6242,45.45636005,3566.877,3686.521

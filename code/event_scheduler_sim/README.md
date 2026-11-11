@@ -93,9 +93,15 @@ Experimental strategy:
 - `qubo_batch_exact_critical_focused`
 - `qubo_batch_exact_low_balance`
 - `qubo_batch_exact_sequencing`
+- `qubo_batch_exact_v1_arrival`
+- `qubo_batch_exact_v1_no_critical_pair`
+- `qubo_batch_exact_v1_no_sequencing`
 
 `qubo_batch_exact` builds and solves small QUBO batches exactly. It is useful
 for validation runs, but it is not included in default full-matrix experiments.
+The three `qubo_batch_exact_v1_*` strategies are controlled ablations used to
+isolate arrival-only batching, the critical pairwise reinforcement, and all
+pairwise sequencing penalties.
 
 The reduced comparison setup is documented in:
 

@@ -26,7 +26,9 @@ optimization can be activated for selected high-pressure windows.
 - Exact QUBO batch strategies used as quantum-inspired optimizers.
 - Python analysis scripts for processed tables and SVG figures.
 - Qiskit/QAOA validation for small exported QUBO instances.
+- Local D-Wave Ocean `SimulatedAnnealingSampler` validation on CPU.
 - Curated raw and processed experiment outputs.
+- Frozen experimental protocols and independent result audits.
 - English and Spanish Livebooks for reproducible result inspection.
 
 ## Headline Result
@@ -61,6 +63,55 @@ The main negative result is also useful: `fairness_starvation` does not favor
 the current QUBO formulation as an objective-cost strategy. This bounds the
 claim and keeps the architecture argument realistic.
 
+## Extended Experimental Validation
+
+The extended experiments use unseen workload seeds 31 through 60 and extend
+the initial scenario analysis in three directions.
+
+### Component Ablation
+
+The ablation matrix separates priority-aware batch construction, pairwise
+sequencing, and critical-event reinforcement. Five of the 24 predeclared
+paired sign tests remained significant after Holm correction. The clearest
+effects were local:
+
+- priority-aware batch construction improved the complete model by `15.64%`
+  over arrival-order batching in `burst_critical/high`;
+- removing pairwise sequencing degraded the objective by `6.64%` in
+  `burst_critical/high` and by `1.91%` in `burst_critical/overload`;
+- the isolated critical-pair contribution was smaller and was not significant
+  after family-wise correction.
+
+These results support the interaction-aware formulation in critical bursts,
+but do not make it a universal scheduler.
+
+### Sensitivity Frontier
+
+The one-factor sensitivity matrix shows that the favorable region is bounded.
+QUBO v1 remained competitive around the declared baseline and at target
+utilization `1.05`, but its mean objective gap changed to `+2.66%` at target
+utilization `1.15`, favoring the retrospective best classical result. Reducing
+the QUBO batch size from four events to two or three also degraded its paired
+objective result by `4.79%` and `2.06%`, respectively.
+
+### Local Solver Benchmark
+
+The local solver benchmark evaluates 120 frozen QUBO instances with 6 to 18
+binary variables. Five solver seeds and 50 reads per seed produce 600 attempts
+and 30,000 local CPU reads.
+
+| Metric | Result |
+| --- | ---: |
+| Feasible reads | 30,000/30,000 |
+| Exact recovery per attempt | 329/600 (54.83%) |
+| Exact recovery per instance, best of five | 101/120 (84.17%) |
+| Exact instance recovery at 18 variables | 12/24 (50%) |
+| Best-of-five median energy gap at 18 variables | 0.045% |
+| Maximum energy gap at 18 variables | 37.96% |
+
+`SimulatedAnnealingSampler` is a classical stochastic solver. This benchmark
+does not use D-Wave Leap, quantum hardware, or a quantum annealer.
+
 ## Key Figures
 
 ### Hybrid Activation Signal
@@ -91,6 +142,20 @@ a scalability claim.
 
 ![QAOA exact match rate](results/figures/qaoa_validation_small_matrix/exact_match_rate_by_depth_en.svg)
 
+### Local Solver Exact Recovery
+
+The gap between attempt-level and best-of-five recovery illustrates the value
+of repeated stochastic reads as the reduced instance size grows.
+
+![Local solver exact recovery](results/processed/local_qubo_solver_benchmark/figures/en/solver_exact_recovery_by_size.svg)
+
+### Local Solver Runtime Scaling
+
+Runtime values are descriptive because exact enumeration and simulated
+annealing use different implementations and execution environments.
+
+![Local solver runtime scaling](results/processed/local_qubo_solver_benchmark/figures/en/solver_runtime_scaling.svg)
+
 ## Repository Layout
 
 ```text
@@ -98,6 +163,7 @@ code/event_scheduler_sim/     Elixir simulator and scheduling strategies
 analysis/                     Python analysis and QAOA validation scripts
 scripts/                      Reproducible Bash and PowerShell commands
 notebooks/livebook/           English and Spanish Livebooks
+docs/                         Experimental designs and model documentation
 results/raw/                  Curated raw experiment outputs
 results/processed/            Processed CSV summaries
 results/figures/              Generated SVG figures
@@ -146,6 +212,29 @@ Windows PowerShell equivalent:
 ```powershell
 .\scripts\run_targeted_stress_analysis.ps1
 ```
+
+## Reproduce The Extended Experimental Validation
+
+The full validation is split into independently reproducible stages:
+
+```bash
+bash scripts/run_qubo_component_ablation_matrix.sh
+bash scripts/run_qubo_component_ablation_analysis.sh
+bash scripts/run_qubo_operating_frontier_matrix.sh
+bash scripts/run_qubo_operating_frontier_analysis.sh
+bash scripts/run_local_qubo_solver_pilot.sh
+bash scripts/run_local_qubo_solver_benchmark.sh
+bash scripts/run_local_qubo_solver_analysis.sh
+```
+
+PowerShell equivalents use the same filenames with the `.ps1` extension.
+The solver scripts build a CPU-only Ocean container from
+`analysis/solver_benchmark/Dockerfile`.
+
+The frozen protocols are available at:
+
+- [`docs/qubo_validation_protocol.md`](docs/qubo_validation_protocol.md)
+- [`docs/local_qubo_solver_benchmark_protocol.md`](docs/local_qubo_solver_benchmark_protocol.md)
 
 ## Open The Livebooks
 

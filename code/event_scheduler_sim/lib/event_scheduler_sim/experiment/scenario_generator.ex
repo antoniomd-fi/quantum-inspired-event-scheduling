@@ -159,14 +159,21 @@ defmodule EventSchedulerSim.Experiment.ScenarioGenerator do
     load_level = Keyword.fetch!(opts, :load_level)
     seed = Keyword.fetch!(opts, :seed)
 
-    profile = Map.fetch!(@profiles, profile_name)
-    utilization = Map.fetch!(@load_utilization, load_level)
+    profile = @profiles |> Map.fetch!(profile_name) |> apply_overrides(opts)
+
+    utilization =
+      Keyword.get(opts, :target_utilization, Map.fetch!(@load_utilization, load_level))
+
+    validate_utilization!(utilization)
     rng = seed_rng(seed)
     interarrival_ms = interarrival_ms(profile, utilization)
     {events, _rng} = build_events(profile, profile_name, load_level, seed, interarrival_ms, rng)
 
+    scenario_name =
+      Keyword.get(opts, :scenario_name, "#{profile_name}_#{load_level}_seed_#{seed}")
+
     Scenario.from_map(%{
-      name: "#{profile_name}_#{load_level}_seed_#{seed}",
+      name: scenario_name,
       description: "#{profile_name} generated scenario at #{load_level} load with seed #{seed}.",
       starvation_threshold_ms: profile.starvation_threshold_ms,
       metadata:
@@ -198,6 +205,8 @@ defmodule EventSchedulerSim.Experiment.ScenarioGenerator do
       actual_critical_ratio: round_float(safe_div(critical_count, event_count)),
       actual_average_duration_ms: round_float(average(events, :duration_ms)),
       actual_average_deadline_ms: round_float(average(events, :deadline_ms)),
+      configured_critical_ratio: round_float(profile.critical_ratio),
+      configured_burst_size: Map.get(profile, :burst_size),
       worker_count: length(profile.workers),
       total_worker_speed: round_float(profile.workers |> Enum.map(& &1.speed) |> Enum.sum()),
       total_worker_weight: profile.workers |> Enum.map(& &1.weight) |> Enum.sum()
@@ -235,6 +244,37 @@ defmodule EventSchedulerSim.Experiment.ScenarioGenerator do
 
       {event, deadline_rng}
     end)
+  end
+
+  defp apply_overrides(profile, opts) do
+    profile
+    |> maybe_override(:critical_ratio, Keyword.get(opts, :critical_ratio))
+    |> maybe_override(:burst_size, Keyword.get(opts, :burst_size))
+    |> validate_profile_overrides!()
+  end
+
+  defp maybe_override(profile, _key, nil), do: profile
+  defp maybe_override(profile, key, value), do: Map.put(profile, key, value)
+
+  defp validate_profile_overrides!(profile) do
+    critical_ratio = profile.critical_ratio
+
+    unless is_number(critical_ratio) and critical_ratio >= 0 and critical_ratio <= 1 do
+      raise ArgumentError, "critical_ratio must be between 0 and 1"
+    end
+
+    if Map.has_key?(profile, :burst_size) and
+         (not is_integer(profile.burst_size) or profile.burst_size <= 0) do
+      raise ArgumentError, "burst_size must be a positive integer"
+    end
+
+    profile
+  end
+
+  defp validate_utilization!(utilization) do
+    unless is_number(utilization) and utilization > 0 do
+      raise ArgumentError, "target_utilization must be positive"
+    end
   end
 
   defp arrival_times(%{pattern: :steady, event_count: event_count}, interarrival_ms) do

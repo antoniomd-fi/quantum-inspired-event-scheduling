@@ -139,7 +139,9 @@ defmodule EventSchedulerSimTest do
 
   test "runs a repeated experimental matrix and writes aggregated outputs" do
     output_dir = Path.join(System.tmp_dir!(), "event_scheduler_sim_experiment_test")
+    repeat_output_dir = Path.join(System.tmp_dir!(), "event_scheduler_sim_experiment_repeat_test")
     File.rm_rf!(output_dir)
+    File.rm_rf!(repeat_output_dir)
 
     result =
       EventSchedulerSim.Experiment.Runner.run(
@@ -150,12 +152,21 @@ defmodule EventSchedulerSimTest do
         output_dir: output_dir
       )
 
+    EventSchedulerSim.Experiment.Runner.run(
+      profiles: ["steady"],
+      load_levels: ["low"],
+      seeds: [1, 2],
+      strategies: ["round_robin", "shortest_queue"],
+      output_dir: repeat_output_dir
+    )
+
     assert result.run_count == 4
     assert result.aggregate_count == 2
     assert File.exists?(Path.join(output_dir, "runs.csv"))
     assert File.exists?(Path.join(output_dir, "runs.json"))
     assert File.exists?(Path.join(output_dir, "aggregated.csv"))
     assert File.exists?(Path.join(output_dir, "aggregated.json"))
+    assert File.exists?(Path.join(output_dir, "manifest.json"))
 
     aggregated_csv = File.read!(Path.join(output_dir, "aggregated.csv"))
     runs_csv = File.read!(Path.join(output_dir, "runs.csv"))
@@ -166,6 +177,14 @@ defmodule EventSchedulerSimTest do
     assert aggregated_csv =~ "objective_average_cost_per_event_mean"
     assert runs_csv =~ "actual_critical_ratio"
     assert runs_csv =~ "objective_total_cost"
+    assert runs_csv =~ "experiment_key"
+    assert runs_csv =~ "strategy_family"
+
+    assert File.read!(Path.join(output_dir, "runs.csv")) ==
+             File.read!(Path.join(repeat_output_dir, "runs.csv"))
+
+    assert result.manifest.unique_experiment_keys
+    assert result.manifest.run_count == 4
   end
 
   test "separates event-count fairness from worker-utilization fairness" do
@@ -425,6 +444,8 @@ defmodule EventSchedulerSimTest do
     [instance] = instances
 
     assert instance.schema_version == "qubo-validation-v1"
+    assert instance.starvation_threshold_ms == 900
+    assert instance.exact_solution.solver_time_ms >= 0
     assert instance.scenario == "baseline_small"
     assert instance.profile == "sequencing"
     assert instance.event_count == 2

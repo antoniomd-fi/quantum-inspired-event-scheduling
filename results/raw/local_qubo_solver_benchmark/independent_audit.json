@@ -1,0 +1,18 @@
+{
+  "attempt_count": 600,
+  "checks": [
+    "attempt and instance cardinality",
+    "frozen solver seeds and parameters",
+    "profile and variable-count coverage",
+    "unique attempt keys",
+    "feasibility and energy-gap consistency",
+    "independent grouped rates medians and 95th percentiles",
+    "instance-level recovery and best gaps",
+    "manifest parameter agreement"
+  ],
+  "instance_count": 120,
+  "instance_summary_count": 120,
+  "passed": true,
+  "schema_version": "local-qubo-solver-independent-audit-v1",
+  "summary_count": 9
+}

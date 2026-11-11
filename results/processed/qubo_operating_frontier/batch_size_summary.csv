@@ -1,0 +1,3 @@
+candidate_batch_size,reference_batch_size,pairs,candidate_wins,candidate_losses,ties,mean_candidate_improvement_pct,improvement_ci95_low,improvement_ci95_high,mean_critical_deadline_delta,mean_p99_improvement_pct
+2,4,30,0,30,0,-4.78994658,-5.69046352,-3.9643033,-0.14688667,-1.37843439
+3,4,30,6,24,0,-2.06046647,-2.80957968,-1.3314541,-0.09493,1.81792862

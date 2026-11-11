@@ -19,6 +19,7 @@ defmodule EventSchedulerSim.Qubo.Export do
   @default_batch_size 3
   @default_batch_limit 1
   @default_max_variables 20
+  @default_exact_timeout_ms 60_000
 
   def build_instances(opts \\ []) do
     scenario_paths = Keyword.fetch!(opts, :scenario_paths)
@@ -26,9 +27,11 @@ defmodule EventSchedulerSim.Qubo.Export do
     batch_size = Keyword.get(opts, :batch_size, @default_batch_size)
     batch_limit = Keyword.get(opts, :batch_limit, @default_batch_limit)
     max_variables = Keyword.get(opts, :max_variables, @default_max_variables)
+    exact_timeout_ms = Keyword.get(opts, :exact_timeout_ms, @default_exact_timeout_ms)
 
     validate_positive_integer!(batch_size, "batch_size")
     validate_positive_integer!(batch_limit, "batch_limit")
+    validate_positive_integer!(exact_timeout_ms, "exact_timeout_ms")
 
     Enum.flat_map(scenario_paths, fn scenario_path ->
       scenario = Scenario.load!(scenario_path)
@@ -39,9 +42,32 @@ defmodule EventSchedulerSim.Qubo.Export do
         profile,
         batch_size,
         batch_limit,
-        max_variables
+        max_variables,
+        exact_timeout_ms
       )
     end)
+  end
+
+  def build_for_scenario(%Scenario{} = scenario, scenario_source, opts \\ []) do
+    profile = Keyword.get(opts, :profile, "sequencing")
+    batch_size = Keyword.get(opts, :batch_size, @default_batch_size)
+    batch_limit = Keyword.get(opts, :batch_limit, @default_batch_limit)
+    max_variables = Keyword.get(opts, :max_variables, @default_max_variables)
+    exact_timeout_ms = Keyword.get(opts, :exact_timeout_ms, @default_exact_timeout_ms)
+
+    validate_positive_integer!(batch_size, "batch_size")
+    validate_positive_integer!(batch_limit, "batch_limit")
+    validate_positive_integer!(exact_timeout_ms, "exact_timeout_ms")
+
+    build_scenario_instances(
+      scenario,
+      scenario_source,
+      profile,
+      batch_size,
+      batch_limit,
+      max_variables,
+      exact_timeout_ms
+    )
   end
 
   def write!(instances, output_dir) when is_list(instances) do
@@ -84,7 +110,8 @@ defmodule EventSchedulerSim.Qubo.Export do
          profile,
          batch_size,
          batch_limit,
-         max_variables
+         max_variables,
+         exact_timeout_ms
        ) do
     config = Profile.get!(profile)
     builder_opts = Profile.builder_opts(profile)
@@ -98,7 +125,9 @@ defmodule EventSchedulerSim.Qubo.Export do
     |> Enum.reduce({Scheduler.initial_state(scenario.workers), []}, fn {batch, batch_index},
                                                                        {state, instances} ->
       model = Builder.build(scenario, batch, scenario.workers, state, builder_opts)
-      solution = ExactSolver.solve!(model, max_variables: max_variables)
+
+      {solution, solver_time_ms} =
+        solve_exact!(model, max_variables, exact_timeout_ms, scenario.name, batch_index)
 
       if solution.constraint_violations > 0 do
         raise ArgumentError,
@@ -114,7 +143,8 @@ defmodule EventSchedulerSim.Qubo.Export do
           batch_index,
           state,
           model,
-          solution
+          solution,
+          solver_time_ms
         )
 
       next_state = apply_solution(scenario, batch, state, solution)
@@ -123,11 +153,22 @@ defmodule EventSchedulerSim.Qubo.Export do
     |> elem(1)
   end
 
-  defp instance_map(scenario, scenario_path, config, batch, batch_index, state, model, solution) do
+  defp instance_map(
+         scenario,
+         scenario_path,
+         config,
+         batch,
+         batch_index,
+         state,
+         model,
+         solution,
+         solver_time_ms
+       ) do
     instance_id =
       [
         scenario.name,
         config.name,
+        "events_#{length(batch)}",
         "batch",
         batch_index |> Integer.to_string() |> String.pad_leading(2, "0")
       ]
@@ -139,6 +180,8 @@ defmodule EventSchedulerSim.Qubo.Export do
       instance_id: instance_id,
       scenario: scenario.name,
       scenario_path: scenario_path,
+      scenario_metadata: scenario.metadata,
+      starvation_threshold_ms: scenario.starvation_threshold_ms,
       profile: config.name,
       strategy: config.strategy_name,
       batch_index: batch_index,
@@ -154,8 +197,42 @@ defmodule EventSchedulerSim.Qubo.Export do
       linear: linear_terms(model),
       quadratic: quadratic_terms(model),
       metadata: model.metadata,
-      exact_solution: solution_map(model, solution)
+      exact_solution:
+        model
+        |> solution_map(solution)
+        |> Map.put(:solver_time_ms, solver_time_ms)
     }
+  end
+
+  defp solve_exact!(model, max_variables, timeout_ms, scenario_name, batch_index) do
+    started_at = System.monotonic_time()
+
+    task =
+      Task.async(fn ->
+        ExactSolver.solve!(model, max_variables: max_variables)
+      end)
+
+    case Task.yield(task, timeout_ms) || Task.shutdown(task, :brutal_kill) do
+      {:ok, solution} ->
+        elapsed_ms =
+          started_at
+          |> then(&(System.monotonic_time() - &1))
+          |> System.convert_time_unit(:native, :microsecond)
+          |> Kernel./(1_000)
+          |> Float.round(6)
+
+        {solution, elapsed_ms}
+
+      {:exit, reason} ->
+        raise RuntimeError,
+              "exact QUBO solver failed for #{scenario_name} batch #{batch_index}: " <>
+                inspect(reason)
+
+      nil ->
+        raise RuntimeError,
+              "exact QUBO solver timed out after #{timeout_ms} ms for " <>
+                "#{scenario_name} batch #{batch_index}"
+    end
   end
 
   defp apply_solution(scenario, batch, state, solution) do

@@ -11,18 +11,20 @@ defmodule EventSchedulerSim.Strategies.QuboBatchExact do
   alias EventSchedulerSim.Qubo.Profile
   alias EventSchedulerSim.Scheduler
 
-  @batch_size 4
+  @default_batch_size 4
 
   def name, do: "qubo_batch_exact"
 
-  def schedule(scenario, profile \\ :default) do
+  def schedule(scenario, profile \\ :default, opts \\ []) do
     config = Profile.get!(profile)
     builder_opts = Profile.builder_opts(profile)
+    batch_size = Keyword.get(opts, :batch_size, Map.get(config, :batch_size, @default_batch_size))
+    validate_batch_size!(batch_size)
     initial_state = Scheduler.initial_state(scenario.workers)
 
     scenario.events
     |> event_order(Map.get(config, :batch_order, :arrival))
-    |> Enum.chunk_every(@batch_size)
+    |> Enum.chunk_every(batch_size)
     |> Enum.reduce({initial_state, []}, fn batch, {state, assignments} ->
       {next_state, batch_assignments} = assign_batch(scenario, batch, state, builder_opts)
       {next_state, assignments ++ batch_assignments}
@@ -65,4 +67,12 @@ defmodule EventSchedulerSim.Strategies.QuboBatchExact do
 
   defp deadline_value(%{deadline_ms: nil}), do: 9_999_999_999
   defp deadline_value(%{deadline_ms: deadline_ms}), do: deadline_ms
+
+  defp validate_batch_size!(batch_size) when is_integer(batch_size) and batch_size > 0,
+    do: :ok
+
+  defp validate_batch_size!(batch_size) do
+    raise ArgumentError,
+          "batch_size must be a positive integer, got: #{inspect(batch_size)}"
+  end
 end

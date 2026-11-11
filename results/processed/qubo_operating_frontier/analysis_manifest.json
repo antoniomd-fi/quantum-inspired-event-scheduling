@@ -1,0 +1,15 @@
+{
+  "analysis_seed": 20261111,
+  "batch_size_pair_count": 60,
+  "bootstrap_resamples": 10000,
+  "comparison_reference": "retrospective best classical strategy per seed",
+  "design_summary_count": 12,
+  "factor_frontier_count": 15,
+  "inferential_tests": [],
+  "input": "results/raw/qubo_operating_frontier_matrix/runs.csv",
+  "input_sha256": "92b2eba2228be220c212d8c102569cd180dbc8b2cde3501d586be367a93667c9",
+  "primary_metric": "objective_average_cost_per_event",
+  "schema_version": "qubo-operating-frontier-analysis-v1",
+  "seed_level_comparison_count": 360,
+  "tie_tolerance": 1e-09
+}

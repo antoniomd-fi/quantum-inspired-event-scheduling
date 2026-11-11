@@ -1,0 +1,16 @@
+{
+  "checks": [
+    "raw matrix cardinality and uniqueness",
+    "retrospective best-classical selection",
+    "wins losses ties and five-percent counts",
+    "mean objective gap",
+    "mean critical deadline delta",
+    "mean p99 improvement",
+    "classical strategy selection counts"
+  ],
+  "design_summary_count": 12,
+  "passed": true,
+  "raw_run_count": 2160,
+  "schema_version": "qubo-operating-frontier-independent-audit-v1",
+  "selection_row_count": 60
+}

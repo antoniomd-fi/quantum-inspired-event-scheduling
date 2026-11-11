@@ -1,0 +1,9 @@
+profile,load_level,pairs,full_wins_vs_v0,mean_improvement_vs_v0_pct,improvement_vs_v0_ci95_low,improvement_vs_v0_ci95_high,full_wins_vs_retrospective_best_classical,full_within_5pct_best_classical,mean_gap_vs_retrospective_best_classical_pct,classical_gap_ci95_low,classical_gap_ci95_high,mean_critical_delta_vs_objective_best_classical,mean_p99_improvement_vs_objective_best_classical_pct
+burst_critical,high,30,30,16.79227801,15.9081292,17.66920479,23,30,-1.41310239,-1.9838959,-0.82770652,0.16757,0.90777607
+burst_critical,overload,30,18,0.50120419,0.00640828,1.02451528,2,30,2.66435508,2.00108379,3.27186953,0.03843667,1.19792933
+flooding_critical,high,30,30,8.59411911,7.68532349,9.50560611,2,21,3.48748831,2.76233221,4.21306606,0.11305333,-4.27000654
+flooding_critical,overload,30,19,0.79882482,0.1056957,1.54684333,0,13,5.5750967,4.87788239,6.33360094,0.07032333,-0.28085698
+heterogeneous_pressure,high,30,16,0.12255118,-1.45984384,1.71347866,2,15,6.34039634,4.69964896,8.1077946,0.07248667,-2.42893234
+heterogeneous_pressure,overload,30,17,0.34516427,-0.78890941,1.46050572,4,15,4.92760792,3.4653068,6.44854628,0.05614,-0.20450942
+fairness_starvation,high,30,13,-0.77415,-2.71893704,1.21972125,0,4,12.54480437,10.43966418,14.64321621,0.04040333,-7.96485421
+fairness_starvation,overload,30,17,0.48154385,-0.54970637,1.55625842,0,9,5.82640948,4.61789417,7.0178532,0.04869,-3.13519896

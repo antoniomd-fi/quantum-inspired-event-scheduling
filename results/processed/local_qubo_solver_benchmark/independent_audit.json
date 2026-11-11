@@ -1,0 +1,823 @@
+{
+  "status": "passed",
+  "attempt_count": 600,
+  "instance_count": 120,
+  "checks": [
+    {
+      "name": "variable_count: group coverage",
+      "passed": true
+    },
+    {
+      "name": "variable_count=6: instance_count",
+      "passed": true
+    },
+    {
+      "name": "variable_count=6: attempt_count",
+      "passed": true
+    },
+    {
+      "name": "variable_count=6: total_reads",
+      "passed": true
+    },
+    {
+      "name": "variable_count=6: feasible_attempt_rate",
+      "passed": true
+    },
+    {
+      "name": "variable_count=6: feasible_read_rate",
+      "passed": true
+    },
+    {
+      "name": "variable_count=6: exact_attempt_count",
+      "passed": true
+    },
+    {
+      "name": "variable_count=6: exact_attempt_rate",
+      "passed": true
+    },
+    {
+      "name": "variable_count=6: exact_instance_count",
+      "passed": true
+    },
+    {
+      "name": "variable_count=6: exact_instance_rate",
+      "passed": true
+    },
+    {
+      "name": "variable_count=6: attempt_median_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=6: attempt_p95_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=6: best_instance_median_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=6: best_instance_p95_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=6: best_instance_max_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=6: attempt_median_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=6: attempt_p95_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=6: best_instance_median_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=6: best_instance_p95_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=6: median_sampling_ms",
+      "passed": true
+    },
+    {
+      "name": "variable_count=6: p95_sampling_ms",
+      "passed": true
+    },
+    {
+      "name": "variable_count=6: median_exact_solver_ms",
+      "passed": true
+    },
+    {
+      "name": "variable_count=6: p95_exact_solver_ms",
+      "passed": true
+    },
+    {
+      "name": "variable_count=9: instance_count",
+      "passed": true
+    },
+    {
+      "name": "variable_count=9: attempt_count",
+      "passed": true
+    },
+    {
+      "name": "variable_count=9: total_reads",
+      "passed": true
+    },
+    {
+      "name": "variable_count=9: feasible_attempt_rate",
+      "passed": true
+    },
+    {
+      "name": "variable_count=9: feasible_read_rate",
+      "passed": true
+    },
+    {
+      "name": "variable_count=9: exact_attempt_count",
+      "passed": true
+    },
+    {
+      "name": "variable_count=9: exact_attempt_rate",
+      "passed": true
+    },
+    {
+      "name": "variable_count=9: exact_instance_count",
+      "passed": true
+    },
+    {
+      "name": "variable_count=9: exact_instance_rate",
+      "passed": true
+    },
+    {
+      "name": "variable_count=9: attempt_median_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=9: attempt_p95_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=9: best_instance_median_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=9: best_instance_p95_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=9: best_instance_max_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=9: attempt_median_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=9: attempt_p95_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=9: best_instance_median_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=9: best_instance_p95_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=9: median_sampling_ms",
+      "passed": true
+    },
+    {
+      "name": "variable_count=9: p95_sampling_ms",
+      "passed": true
+    },
+    {
+      "name": "variable_count=9: median_exact_solver_ms",
+      "passed": true
+    },
+    {
+      "name": "variable_count=9: p95_exact_solver_ms",
+      "passed": true
+    },
+    {
+      "name": "variable_count=12: instance_count",
+      "passed": true
+    },
+    {
+      "name": "variable_count=12: attempt_count",
+      "passed": true
+    },
+    {
+      "name": "variable_count=12: total_reads",
+      "passed": true
+    },
+    {
+      "name": "variable_count=12: feasible_attempt_rate",
+      "passed": true
+    },
+    {
+      "name": "variable_count=12: feasible_read_rate",
+      "passed": true
+    },
+    {
+      "name": "variable_count=12: exact_attempt_count",
+      "passed": true
+    },
+    {
+      "name": "variable_count=12: exact_attempt_rate",
+      "passed": true
+    },
+    {
+      "name": "variable_count=12: exact_instance_count",
+      "passed": true
+    },
+    {
+      "name": "variable_count=12: exact_instance_rate",
+      "passed": true
+    },
+    {
+      "name": "variable_count=12: attempt_median_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=12: attempt_p95_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=12: best_instance_median_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=12: best_instance_p95_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=12: best_instance_max_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=12: attempt_median_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=12: attempt_p95_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=12: best_instance_median_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=12: best_instance_p95_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=12: median_sampling_ms",
+      "passed": true
+    },
+    {
+      "name": "variable_count=12: p95_sampling_ms",
+      "passed": true
+    },
+    {
+      "name": "variable_count=12: median_exact_solver_ms",
+      "passed": true
+    },
+    {
+      "name": "variable_count=12: p95_exact_solver_ms",
+      "passed": true
+    },
+    {
+      "name": "variable_count=15: instance_count",
+      "passed": true
+    },
+    {
+      "name": "variable_count=15: attempt_count",
+      "passed": true
+    },
+    {
+      "name": "variable_count=15: total_reads",
+      "passed": true
+    },
+    {
+      "name": "variable_count=15: feasible_attempt_rate",
+      "passed": true
+    },
+    {
+      "name": "variable_count=15: feasible_read_rate",
+      "passed": true
+    },
+    {
+      "name": "variable_count=15: exact_attempt_count",
+      "passed": true
+    },
+    {
+      "name": "variable_count=15: exact_attempt_rate",
+      "passed": true
+    },
+    {
+      "name": "variable_count=15: exact_instance_count",
+      "passed": true
+    },
+    {
+      "name": "variable_count=15: exact_instance_rate",
+      "passed": true
+    },
+    {
+      "name": "variable_count=15: attempt_median_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=15: attempt_p95_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=15: best_instance_median_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=15: best_instance_p95_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=15: best_instance_max_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=15: attempt_median_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=15: attempt_p95_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=15: best_instance_median_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=15: best_instance_p95_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=15: median_sampling_ms",
+      "passed": true
+    },
+    {
+      "name": "variable_count=15: p95_sampling_ms",
+      "passed": true
+    },
+    {
+      "name": "variable_count=15: median_exact_solver_ms",
+      "passed": true
+    },
+    {
+      "name": "variable_count=15: p95_exact_solver_ms",
+      "passed": true
+    },
+    {
+      "name": "variable_count=18: instance_count",
+      "passed": true
+    },
+    {
+      "name": "variable_count=18: attempt_count",
+      "passed": true
+    },
+    {
+      "name": "variable_count=18: total_reads",
+      "passed": true
+    },
+    {
+      "name": "variable_count=18: feasible_attempt_rate",
+      "passed": true
+    },
+    {
+      "name": "variable_count=18: feasible_read_rate",
+      "passed": true
+    },
+    {
+      "name": "variable_count=18: exact_attempt_count",
+      "passed": true
+    },
+    {
+      "name": "variable_count=18: exact_attempt_rate",
+      "passed": true
+    },
+    {
+      "name": "variable_count=18: exact_instance_count",
+      "passed": true
+    },
+    {
+      "name": "variable_count=18: exact_instance_rate",
+      "passed": true
+    },
+    {
+      "name": "variable_count=18: attempt_median_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=18: attempt_p95_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=18: best_instance_median_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=18: best_instance_p95_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=18: best_instance_max_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=18: attempt_median_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=18: attempt_p95_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=18: best_instance_median_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=18: best_instance_p95_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "variable_count=18: median_sampling_ms",
+      "passed": true
+    },
+    {
+      "name": "variable_count=18: p95_sampling_ms",
+      "passed": true
+    },
+    {
+      "name": "variable_count=18: median_exact_solver_ms",
+      "passed": true
+    },
+    {
+      "name": "variable_count=18: p95_exact_solver_ms",
+      "passed": true
+    },
+    {
+      "name": "profile: group coverage",
+      "passed": true
+    },
+    {
+      "name": "profile=burst_critical: instance_count",
+      "passed": true
+    },
+    {
+      "name": "profile=burst_critical: attempt_count",
+      "passed": true
+    },
+    {
+      "name": "profile=burst_critical: total_reads",
+      "passed": true
+    },
+    {
+      "name": "profile=burst_critical: feasible_attempt_rate",
+      "passed": true
+    },
+    {
+      "name": "profile=burst_critical: feasible_read_rate",
+      "passed": true
+    },
+    {
+      "name": "profile=burst_critical: exact_attempt_count",
+      "passed": true
+    },
+    {
+      "name": "profile=burst_critical: exact_attempt_rate",
+      "passed": true
+    },
+    {
+      "name": "profile=burst_critical: exact_instance_count",
+      "passed": true
+    },
+    {
+      "name": "profile=burst_critical: exact_instance_rate",
+      "passed": true
+    },
+    {
+      "name": "profile=burst_critical: attempt_median_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=burst_critical: attempt_p95_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=burst_critical: best_instance_median_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=burst_critical: best_instance_p95_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=burst_critical: best_instance_max_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=burst_critical: attempt_median_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=burst_critical: attempt_p95_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=burst_critical: best_instance_median_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=burst_critical: best_instance_p95_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=burst_critical: median_sampling_ms",
+      "passed": true
+    },
+    {
+      "name": "profile=burst_critical: p95_sampling_ms",
+      "passed": true
+    },
+    {
+      "name": "profile=burst_critical: median_exact_solver_ms",
+      "passed": true
+    },
+    {
+      "name": "profile=burst_critical: p95_exact_solver_ms",
+      "passed": true
+    },
+    {
+      "name": "profile=fairness_starvation: instance_count",
+      "passed": true
+    },
+    {
+      "name": "profile=fairness_starvation: attempt_count",
+      "passed": true
+    },
+    {
+      "name": "profile=fairness_starvation: total_reads",
+      "passed": true
+    },
+    {
+      "name": "profile=fairness_starvation: feasible_attempt_rate",
+      "passed": true
+    },
+    {
+      "name": "profile=fairness_starvation: feasible_read_rate",
+      "passed": true
+    },
+    {
+      "name": "profile=fairness_starvation: exact_attempt_count",
+      "passed": true
+    },
+    {
+      "name": "profile=fairness_starvation: exact_attempt_rate",
+      "passed": true
+    },
+    {
+      "name": "profile=fairness_starvation: exact_instance_count",
+      "passed": true
+    },
+    {
+      "name": "profile=fairness_starvation: exact_instance_rate",
+      "passed": true
+    },
+    {
+      "name": "profile=fairness_starvation: attempt_median_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=fairness_starvation: attempt_p95_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=fairness_starvation: best_instance_median_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=fairness_starvation: best_instance_p95_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=fairness_starvation: best_instance_max_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=fairness_starvation: attempt_median_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=fairness_starvation: attempt_p95_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=fairness_starvation: best_instance_median_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=fairness_starvation: best_instance_p95_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=fairness_starvation: median_sampling_ms",
+      "passed": true
+    },
+    {
+      "name": "profile=fairness_starvation: p95_sampling_ms",
+      "passed": true
+    },
+    {
+      "name": "profile=fairness_starvation: median_exact_solver_ms",
+      "passed": true
+    },
+    {
+      "name": "profile=fairness_starvation: p95_exact_solver_ms",
+      "passed": true
+    },
+    {
+      "name": "profile=flooding_critical: instance_count",
+      "passed": true
+    },
+    {
+      "name": "profile=flooding_critical: attempt_count",
+      "passed": true
+    },
+    {
+      "name": "profile=flooding_critical: total_reads",
+      "passed": true
+    },
+    {
+      "name": "profile=flooding_critical: feasible_attempt_rate",
+      "passed": true
+    },
+    {
+      "name": "profile=flooding_critical: feasible_read_rate",
+      "passed": true
+    },
+    {
+      "name": "profile=flooding_critical: exact_attempt_count",
+      "passed": true
+    },
+    {
+      "name": "profile=flooding_critical: exact_attempt_rate",
+      "passed": true
+    },
+    {
+      "name": "profile=flooding_critical: exact_instance_count",
+      "passed": true
+    },
+    {
+      "name": "profile=flooding_critical: exact_instance_rate",
+      "passed": true
+    },
+    {
+      "name": "profile=flooding_critical: attempt_median_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=flooding_critical: attempt_p95_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=flooding_critical: best_instance_median_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=flooding_critical: best_instance_p95_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=flooding_critical: best_instance_max_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=flooding_critical: attempt_median_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=flooding_critical: attempt_p95_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=flooding_critical: best_instance_median_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=flooding_critical: best_instance_p95_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=flooding_critical: median_sampling_ms",
+      "passed": true
+    },
+    {
+      "name": "profile=flooding_critical: p95_sampling_ms",
+      "passed": true
+    },
+    {
+      "name": "profile=flooding_critical: median_exact_solver_ms",
+      "passed": true
+    },
+    {
+      "name": "profile=flooding_critical: p95_exact_solver_ms",
+      "passed": true
+    },
+    {
+      "name": "profile=heterogeneous_pressure: instance_count",
+      "passed": true
+    },
+    {
+      "name": "profile=heterogeneous_pressure: attempt_count",
+      "passed": true
+    },
+    {
+      "name": "profile=heterogeneous_pressure: total_reads",
+      "passed": true
+    },
+    {
+      "name": "profile=heterogeneous_pressure: feasible_attempt_rate",
+      "passed": true
+    },
+    {
+      "name": "profile=heterogeneous_pressure: feasible_read_rate",
+      "passed": true
+    },
+    {
+      "name": "profile=heterogeneous_pressure: exact_attempt_count",
+      "passed": true
+    },
+    {
+      "name": "profile=heterogeneous_pressure: exact_attempt_rate",
+      "passed": true
+    },
+    {
+      "name": "profile=heterogeneous_pressure: exact_instance_count",
+      "passed": true
+    },
+    {
+      "name": "profile=heterogeneous_pressure: exact_instance_rate",
+      "passed": true
+    },
+    {
+      "name": "profile=heterogeneous_pressure: attempt_median_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=heterogeneous_pressure: attempt_p95_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=heterogeneous_pressure: best_instance_median_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=heterogeneous_pressure: best_instance_p95_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=heterogeneous_pressure: best_instance_max_relative_energy_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=heterogeneous_pressure: attempt_median_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=heterogeneous_pressure: attempt_p95_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=heterogeneous_pressure: best_instance_median_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=heterogeneous_pressure: best_instance_p95_decoded_gap_pct",
+      "passed": true
+    },
+    {
+      "name": "profile=heterogeneous_pressure: median_sampling_ms",
+      "passed": true
+    },
+    {
+      "name": "profile=heterogeneous_pressure: p95_sampling_ms",
+      "passed": true
+    },
+    {
+      "name": "profile=heterogeneous_pressure: median_exact_solver_ms",
+      "passed": true
+    },
+    {
+      "name": "profile=heterogeneous_pressure: p95_exact_solver_ms",
+      "passed": true
+    },
+    {
+      "name": "valid SVG: es/solver_exact_recovery_by_size.svg",
+      "passed": true
+    },
+    {
+      "name": "valid SVG: es/solver_runtime_scaling.svg",
+      "passed": true
+    },
+    {
+      "name": "valid SVG: en/solver_exact_recovery_by_size.svg",
+      "passed": true
+    },
+    {
+      "name": "valid SVG: en/solver_runtime_scaling.svg",
+      "passed": true
+    }
+  ]
+}

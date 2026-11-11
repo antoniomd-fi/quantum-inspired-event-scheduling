@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "source": "results\\raw\\local_qubo_solver_benchmark\\attempts.csv",
+  "source_sha256": "5506ddd577c0002dabd3c8235c1dbb5cd49daaf2f7ee7a8506289506a62e753f",
+  "attempt_count": 600,
+  "instance_count": 120,
+  "variable_count_rows": 5,
+  "profile_rows": 4,
+  "figure_languages": [
+    "es",
+    "en"
+  ]
+}

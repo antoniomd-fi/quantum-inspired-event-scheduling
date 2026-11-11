@@ -1,0 +1,14 @@
+{
+  "checks": [
+    "paired seed membership",
+    "wins losses and ties",
+    "mean paired difference",
+    "exact two-sided sign-test p-values",
+    "Holm-adjusted p-values",
+    "Holm rejection decisions"
+  ],
+  "passed": true,
+  "primary_contrast_count": 24,
+  "raw_run_count": 2400,
+  "schema_version": "qubo-component-ablation-independent-audit-v1"
+}

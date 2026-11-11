@@ -2,17 +2,34 @@ defmodule EventSchedulerSim.Experiment.Runner do
   alias EventSchedulerSim.Csv
   alias EventSchedulerSim.Experiment.Matrix
   alias EventSchedulerSim.Experiment.ScenarioGenerator
+  alias EventSchedulerSim.Experiment.StrategyMetadata
   alias EventSchedulerSim.Json
   alias EventSchedulerSim.Simulator
   alias EventSchedulerSim.Stats
   alias EventSchedulerSim.Strategy
 
   @run_headers [
+    "experiment_key",
     "profile",
     "load_level",
     "seed",
     "scenario",
     "strategy",
+    "strategy_family",
+    "qubo_profile",
+    "qubo_batch_order",
+    "qubo_batch_size",
+    "qubo_assignment_penalty",
+    "qubo_balance_weight",
+    "qubo_sequencing_wait_weight",
+    "qubo_sequencing_deadline_weight",
+    "qubo_sequencing_critical_weight",
+    "qubo_objective_latency_weight",
+    "qubo_objective_waiting_weight",
+    "qubo_objective_deadline_weight",
+    "qubo_objective_critical_waiting_weight",
+    "qubo_objective_starvation_weight",
+    "qubo_objective_imbalance_weight",
     "target_utilization",
     "estimated_interarrival_ms",
     "actual_critical_ratio",
@@ -78,19 +95,23 @@ defmodule EventSchedulerSim.Experiment.Runner do
         run_one(experiment)
       end)
 
+    validate_runs!(matrix, runs)
     aggregates = aggregate(runs)
+    manifest = build_manifest(runs, aggregates)
 
     File.write!(Path.join(output_dir, "runs.csv"), runs_csv(runs))
     File.write!(Path.join(output_dir, "runs.json"), Json.encode(runs_json(runs)) <> "\n")
     File.write!(Path.join(output_dir, "aggregated.csv"), aggregated_csv(aggregates))
     File.write!(Path.join(output_dir, "aggregated.json"), Json.encode(aggregates) <> "\n")
+    File.write!(Path.join(output_dir, "manifest.json"), Json.encode(manifest) <> "\n")
 
     %{
       output_dir: output_dir,
       run_count: length(runs),
       aggregate_count: length(aggregates),
       runs: runs,
-      aggregates: aggregates
+      aggregates: aggregates,
+      manifest: manifest
     }
   end
 
@@ -104,13 +125,16 @@ defmodule EventSchedulerSim.Experiment.Runner do
 
     strategy = Strategy.resolve!(experiment.strategy)
     result = Simulator.run(scenario, strategy)
+    strategy_name = strategy.name()
 
     %{
+      experiment_key: experiment_key(experiment, strategy_name),
       profile: experiment.profile,
       load_level: experiment.load_level,
       seed: experiment.seed,
       scenario: scenario.name,
-      strategy: strategy.name(),
+      strategy: strategy_name,
+      strategy_metadata: StrategyMetadata.for(strategy_name),
       workload_metadata: scenario.metadata,
       metrics: result.metrics
     }
@@ -152,11 +176,27 @@ defmodule EventSchedulerSim.Experiment.Runner do
         metrics = run.metrics
 
         [
+          run.experiment_key,
           run.profile,
           run.load_level,
           run.seed,
           run.scenario,
           run.strategy,
+          strategy_metadata_value(run, :strategy_family),
+          strategy_metadata_value(run, :qubo_profile),
+          strategy_metadata_value(run, :qubo_batch_order),
+          strategy_metadata_value(run, :qubo_batch_size),
+          strategy_metadata_value(run, :qubo_assignment_penalty),
+          strategy_metadata_value(run, :qubo_balance_weight),
+          strategy_metadata_value(run, :qubo_sequencing_wait_weight),
+          strategy_metadata_value(run, :qubo_sequencing_deadline_weight),
+          strategy_metadata_value(run, :qubo_sequencing_critical_weight),
+          strategy_metadata_value(run, :qubo_objective_latency_weight),
+          strategy_metadata_value(run, :qubo_objective_waiting_weight),
+          strategy_metadata_value(run, :qubo_objective_deadline_weight),
+          strategy_metadata_value(run, :qubo_objective_critical_waiting_weight),
+          strategy_metadata_value(run, :qubo_objective_starvation_weight),
+          strategy_metadata_value(run, :qubo_objective_imbalance_weight),
           metadata_value(run, :target_utilization),
           metadata_value(run, :estimated_interarrival_ms),
           metadata_value(run, :actual_critical_ratio),
@@ -190,11 +230,13 @@ defmodule EventSchedulerSim.Experiment.Runner do
   defp runs_json(runs) do
     Enum.map(runs, fn run ->
       %{
+        experiment_key: run.experiment_key,
         profile: run.profile,
         load_level: run.load_level,
         seed: run.seed,
         scenario: run.scenario,
         strategy: run.strategy,
+        strategy_metadata: run.strategy_metadata,
         workload_metadata: run.workload_metadata,
         metrics: run.metrics
       }
@@ -237,5 +279,42 @@ defmodule EventSchedulerSim.Experiment.Runner do
 
   defp metadata_value(run, metric) do
     Map.fetch!(run.workload_metadata, metric)
+  end
+
+  defp strategy_metadata_value(run, key) do
+    Map.fetch!(run.strategy_metadata, key)
+  end
+
+  defp experiment_key(experiment, strategy_name) do
+    Enum.join(
+      [experiment.profile, experiment.load_level, experiment.seed, strategy_name],
+      "|"
+    )
+  end
+
+  defp validate_runs!(matrix, runs) do
+    if length(runs) != length(matrix) do
+      raise ArgumentError,
+            "experimental run count mismatch: expected #{length(matrix)}, got #{length(runs)}"
+    end
+
+    keys = Enum.map(runs, & &1.experiment_key)
+
+    if MapSet.size(MapSet.new(keys)) != length(keys) do
+      raise ArgumentError, "experimental matrix contains duplicate experiment keys"
+    end
+  end
+
+  defp build_manifest(runs, aggregates) do
+    %{
+      schema_version: "experimental-matrix-v2",
+      run_count: length(runs),
+      aggregate_count: length(aggregates),
+      unique_experiment_keys: true,
+      profiles: runs |> Enum.map(& &1.profile) |> Enum.uniq() |> Enum.sort(),
+      load_levels: runs |> Enum.map(& &1.load_level) |> Enum.uniq() |> Enum.sort(),
+      seeds: runs |> Enum.map(& &1.seed) |> Enum.uniq() |> Enum.sort(),
+      strategies: runs |> Enum.map(& &1.strategy) |> Enum.uniq() |> Enum.sort()
+    }
   end
 end

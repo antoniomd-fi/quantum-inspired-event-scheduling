@@ -9,6 +9,9 @@ defmodule EventSchedulerSim.Strategy do
   alias EventSchedulerSim.Strategies.QuboBatchExactDeadlineFocused
   alias EventSchedulerSim.Strategies.QuboBatchExactLowBalance
   alias EventSchedulerSim.Strategies.QuboBatchExactSequencing
+  alias EventSchedulerSim.Strategies.QuboBatchExactV1Arrival
+  alias EventSchedulerSim.Strategies.QuboBatchExactV1NoCriticalPair
+  alias EventSchedulerSim.Strategies.QuboBatchExactV1NoSequencing
   alias EventSchedulerSim.Strategies.RoundRobin
   alias EventSchedulerSim.Strategies.ShortestQueue
   alias EventSchedulerSim.Strategies.WeightedRoundRobin
@@ -29,7 +32,10 @@ defmodule EventSchedulerSim.Strategy do
     "qubo_batch_exact_critical_focused" => QuboBatchExactCriticalFocused,
     "qubo_batch_exact_deadline_focused" => QuboBatchExactDeadlineFocused,
     "qubo_batch_exact_low_balance" => QuboBatchExactLowBalance,
-    "qubo_batch_exact_sequencing" => QuboBatchExactSequencing
+    "qubo_batch_exact_sequencing" => QuboBatchExactSequencing,
+    "qubo_batch_exact_v1_arrival" => QuboBatchExactV1Arrival,
+    "qubo_batch_exact_v1_no_critical_pair" => QuboBatchExactV1NoCriticalPair,
+    "qubo_batch_exact_v1_no_sequencing" => QuboBatchExactV1NoSequencing
   }
 
   @legacy_names %{

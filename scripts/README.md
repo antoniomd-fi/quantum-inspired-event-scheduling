@@ -15,6 +15,14 @@ root with `bash`:
 bash scripts/run_targeted_stress_matrix.sh
 bash scripts/run_targeted_stress_analysis.sh
 bash scripts/run_qaoa_validation_analysis.sh
+bash scripts/run_qubo_component_ablation_pilot.sh
+bash scripts/run_qubo_component_ablation_matrix.sh
+bash scripts/run_qubo_component_ablation_analysis.sh
+bash scripts/run_qubo_operating_frontier_matrix.sh
+bash scripts/run_qubo_operating_frontier_analysis.sh
+bash scripts/run_local_qubo_solver_pilot.sh
+bash scripts/run_local_qubo_solver_benchmark.sh
+bash scripts/run_local_qubo_solver_analysis.sh
 ```
 
 On Unix-like systems you can optionally mark them as executable:
@@ -39,4 +47,50 @@ for example:
 ```bash
 IMAGE_NAME=quantum-inspired-event-scheduling-sim \
   bash scripts/run_extended_event_driven_matrix.sh
+```
+
+The QUBO component-ablation pilot executes its frozen 60-run matrix twice and rejects
+the result if the outputs differ, experiment keys are duplicated, or effective
+QUBO metadata is incomplete:
+
+```powershell
+.\scripts\run_qubo_component_ablation_pilot.ps1
+```
+
+The QUBO operating-frontier analysis validates the complete 2,160-run matrix,
+compares QUBO v1 with the retrospective best classical result for each seed,
+builds one-factor operating-frontier tables, and independently audits the
+processed summaries:
+
+```powershell
+.\scripts\run_qubo_operating_frontier_analysis.ps1
+```
+
+The local QUBO solver pilot exports the frozen 120-instance corpus, builds a
+CPU-only D-Wave Ocean image, executes one instance at each variable count
+twice, and audits deterministic solution fields:
+
+```powershell
+.\scripts\run_local_qubo_solver_pilot.ps1
+```
+
+This script does not use D-Wave Leap or quantum hardware. The only D-Wave
+components are the local `dimod` model representation and the classical
+`SimulatedAnnealingSampler` implementation.
+
+After the pilot passes, the complete frozen benchmark runs all 120 instances
+with five solver seeds, 50 reads, and 1,000 sweeps, then performs an independent
+audit of its grouped results:
+
+```powershell
+.\scripts\run_local_qubo_solver_benchmark.ps1
+```
+
+The processed solver analysis recalculates instance- and attempt-level
+recovery, energy gaps, decoded objective gaps, and runtime summaries directly
+from the raw attempts. It also creates Spanish and English SVG figures and
+runs an independent audit of every reported value:
+
+```powershell
+.\scripts\run_local_qubo_solver_analysis.ps1
 ```

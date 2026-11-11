@@ -1,0 +1,16 @@
+factor,factor_value,is_baseline,design_id,qubo_wins,within_5pct,mean_gap_vs_best_classical_pct,gap_ci95_low,gap_ci95_high,mean_critical_deadline_delta,mean_p99_improvement_pct
+critical_ratio,0.16,False,critical_ratio_0p16,27,30,-2.3605598,-3.04281618,-1.70886546,0.25923,1.33634231
+critical_ratio,0.24,False,critical_ratio_0p24,26,30,-1.87054654,-2.43258526,-1.32222336,0.22197333,0.84226976
+critical_ratio,0.32,True,baseline,23,30,-1.41310239,-1.99871462,-0.8300475,0.16757,0.90777607
+critical_ratio,0.4,False,critical_ratio_0p40,18,30,-0.24707847,-0.89012843,0.38119981,0.1237,-0.71788893
+burst_size,6,False,burst_size_6,0,3,10.65134833,8.99108957,12.30123594,0.01918,-15.32491549
+burst_size,9,False,burst_size_9,0,10,8.80240567,6.95092155,10.97618359,0.05432667,-10.0763972
+burst_size,12,True,baseline,23,30,-1.41310239,-1.99871462,-0.8300475,0.16757,0.90777607
+burst_size,15,False,burst_size_15,4,22,3.39006148,2.42226135,4.31726206,0.10291,-1.52667319
+target_utilization,0.85,False,target_utilization_0p85,18,30,0.00660841,-0.44177474,0.49794199,0.17078,0.81537106
+target_utilization,0.95,True,baseline,23,30,-1.41310239,-1.99871462,-0.8300475,0.16757,0.90777607
+target_utilization,1.05,False,target_utilization_1p05,22,29,-0.9799964,-1.70784069,-0.18949687,0.05022,0.3759189
+target_utilization,1.15,False,target_utilization_1p15,2,30,2.66435508,2.01407499,3.25254806,0.03843667,1.19792933
+batch_size,2,False,batch_size_2,1,23,3.28985835,2.53796824,4.07752506,0.02068333,-0.42914977
+batch_size,3,False,batch_size_3,12,30,0.6011457,-0.07576393,1.23426587,0.07264,2.72105345
+batch_size,4,True,baseline,23,30,-1.41310239,-1.99871462,-0.8300475,0.16757,0.90777607

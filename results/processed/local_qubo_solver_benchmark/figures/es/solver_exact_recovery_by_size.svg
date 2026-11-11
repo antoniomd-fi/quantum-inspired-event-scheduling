@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="660" viewBox="0 0 1120 660">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="560.00" y="40.00" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#17212b">Recuperación del óptimo exacto por tamaño</text>
+<line x1="100.00" y1="535.00" x2="1080.00" y2="535.00" stroke="#dfe5ea" stroke-width="1.0"/>
+<text x="86.00" y="540.00" text-anchor="end" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#17212b">0%</text>
+<line x1="100.00" y1="447.00" x2="1080.00" y2="447.00" stroke="#dfe5ea" stroke-width="1.0"/>
+<text x="86.00" y="452.00" text-anchor="end" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#17212b">20%</text>
+<line x1="100.00" y1="359.00" x2="1080.00" y2="359.00" stroke="#dfe5ea" stroke-width="1.0"/>
+<text x="86.00" y="364.00" text-anchor="end" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#17212b">40%</text>
+<line x1="100.00" y1="271.00" x2="1080.00" y2="271.00" stroke="#dfe5ea" stroke-width="1.0"/>
+<text x="86.00" y="276.00" text-anchor="end" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#17212b">60%</text>
+<line x1="100.00" y1="183.00" x2="1080.00" y2="183.00" stroke="#dfe5ea" stroke-width="1.0"/>
+<text x="86.00" y="188.00" text-anchor="end" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#17212b">80%</text>
+<line x1="100.00" y1="95.00" x2="1080.00" y2="95.00" stroke="#dfe5ea" stroke-width="1.0"/>
+<text x="86.00" y="100.00" text-anchor="end" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#17212b">100%</text>
+<line x1="100.00" y1="535.00" x2="1080.00" y2="535.00" stroke="#17212b" stroke-width="1.4"/>
+<rect x="144.00" y="95.00" width="54.00" height="440.00" rx="2" fill="#32679b"/>
+<text x="171.00" y="86.00" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#17212b">100%</text>
+<rect x="198.00" y="95.00" width="54.00" height="440.00" rx="2" fill="#21745f"/>
+<text x="225.00" y="86.00" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#17212b">100%</text>
+<text x="198.00" y="566.00" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#17212b">6</text>
+<rect x="340.00" y="153.67" width="54.00" height="381.33" rx="2" fill="#32679b"/>
+<text x="367.00" y="144.67" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#17212b">87%</text>
+<rect x="394.00" y="95.00" width="54.00" height="440.00" rx="2" fill="#21745f"/>
+<text x="421.00" y="86.00" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#17212b">100%</text>
+<text x="394.00" y="566.00" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#17212b">9</text>
+<rect x="536.00" y="307.67" width="54.00" height="227.33" rx="2" fill="#32679b"/>
+<text x="563.00" y="298.67" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#17212b">52%</text>
+<rect x="590.00" y="131.67" width="54.00" height="403.33" rx="2" fill="#21745f"/>
+<text x="617.00" y="122.67" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#17212b">92%</text>
+<text x="590.00" y="566.00" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#17212b">12</text>
+<rect x="732.00" y="428.67" width="54.00" height="106.33" rx="2" fill="#32679b"/>
+<text x="759.00" y="419.67" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#17212b">24%</text>
+<rect x="786.00" y="186.67" width="54.00" height="348.33" rx="2" fill="#21745f"/>
+<text x="813.00" y="177.67" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#17212b">79%</text>
+<text x="786.00" y="566.00" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#17212b">15</text>
+<rect x="928.00" y="483.67" width="54.00" height="51.33" rx="2" fill="#32679b"/>
+<text x="955.00" y="474.67" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#17212b">12%</text>
+<rect x="982.00" y="315.00" width="54.00" height="220.00" rx="2" fill="#21745f"/>
+<text x="1009.00" y="306.00" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#17212b">50%</text>
+<text x="982.00" y="566.00" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#17212b">18</text>
+<text x="590.00" y="632.00" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#17212b">Número de variables binarias</text>
+<text x="28" y="315.00" transform="rotate(-90 28 315.00)" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#17212b">Tasa de recuperación</text>
+<rect x="715.00" y="49.00" width="18.00" height="13.00" rx="2" fill="#32679b"/>
+<text x="741.00" y="60.00" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#17212b">Por intento</text>
+<rect x="865.00" y="49.00" width="18.00" height="13.00" rx="2" fill="#21745f"/>
+<text x="891.00" y="60.00" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#17212b">Por instancia (mejor de cinco)</text>
+</svg>

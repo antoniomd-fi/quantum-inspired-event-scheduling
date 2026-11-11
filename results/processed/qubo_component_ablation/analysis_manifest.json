@@ -1,0 +1,13 @@
+{
+  "analysis_seed": 20261110,
+  "bootstrap_resamples": 10000,
+  "holm_family_size": 24,
+  "input": "results/raw/qubo_component_ablation_matrix/runs.csv",
+  "input_sha256": "f3f411e46390d516478e4fdd630dc3baee9cc8c577dee84b79a9626f631f5a31",
+  "primary_contrast_count": 24,
+  "primary_metric": "objective_average_cost_per_event",
+  "reference_summary_count": 8,
+  "schema_version": "qubo-component-ablation-analysis-v1",
+  "secondary_effect_count": 120,
+  "tie_tolerance": 1e-09
+}
