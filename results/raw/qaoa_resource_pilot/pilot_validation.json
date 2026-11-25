@@ -1,0 +1,37 @@
+{
+  "checks": [
+    "one instance per frozen variable count",
+    "complete topology and QAOA-depth coverage",
+    "unique attempt keys",
+    "successful QUBO-to-Ising conversion and transpilation",
+    "logical and Ising interaction-count agreement",
+    "independent source-JSON graph-metric agreement",
+    "finite non-negative structural metrics",
+    "matching package versions and corpus hashes",
+    "deterministic repeated structural fields"
+  ],
+  "ignored_determinism_fields": [
+    "transpilation_ms"
+  ],
+  "instance_problem_sha256": "591841d3fed185b5857bfe9f7209a2bad6585773333dc42e860aca1cfb6f9004",
+  "passed": true,
+  "qaoa_reps": [
+    1,
+    2
+  ],
+  "resource_rows_per_run": 40,
+  "schema_version": "qaoa-circuit-resource-pilot-audit-v1",
+  "topologies": [
+    "full",
+    "heavy_hex",
+    "line",
+    "logical"
+  ],
+  "variable_counts": [
+    6,
+    9,
+    12,
+    15,
+    18
+  ]
+}

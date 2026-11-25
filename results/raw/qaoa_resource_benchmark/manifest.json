@@ -1,0 +1,35 @@
+{
+  "basis_gates": [
+    "rz",
+    "sx",
+    "x",
+    "cx"
+  ],
+  "failed_row_count": 0,
+  "heavy_hex_distance": 3,
+  "instance_count": 120,
+  "instance_problem_sha256": "41e3ef21c220331493a22a7e4431909ecd9cfd8ba4a07d625bf4490ff37ae6f9",
+  "optimization_level": 3,
+  "protocol_version": "1.0",
+  "python_version": "3.11.18",
+  "qaoa_reps": [
+    1,
+    2
+  ],
+  "qiskit_optimization_version": "0.7.0",
+  "qiskit_version": "2.4.2",
+  "resource_row_count": 2400,
+  "schema_version": "qaoa-circuit-resource-benchmark-v1",
+  "successful_row_count": 2400,
+  "topologies": [
+    "logical",
+    "full",
+    "line",
+    "heavy_hex"
+  ],
+  "transpiler_seeds": [
+    7301,
+    7302,
+    7303
+  ]
+}

@@ -142,6 +142,20 @@ a scalability claim.
 
 ![QAOA exact match rate](results/figures/qaoa_validation_small_matrix/exact_match_rate_by_depth_en.svg)
 
+### QAOA Circuit Resources
+
+We compiled QAOA circuits for 120 scheduling QUBOs, covering 6 to 18 logical
+qubits, two QAOA depths, and four connectivity models. All 2,400 compilations
+succeeded locally. At 18 logical qubits and `p=2`, the median two-qubit gate
+count was 252 with unrestricted connectivity, 571 with generic heavy-hex,
+and 864 with a line. These are compilation counts, not hardware timings or
+evidence of quantum advantage.
+
+- [Benchmark protocol](docs/qaoa_resource_benchmark_protocol.md)
+- [Results by size, depth, and topology](results/processed/qaoa_resource_benchmark/by_size_depth_topology.csv)
+- [Paired comparisons](results/processed/qaoa_resource_benchmark/paired_comparisons.csv)
+- [Reproduction commands](scripts/README.md#qaoa-circuit-resource-benchmark)
+
 ### Local Solver Exact Recovery
 
 The gap between attempt-level and best-of-five recovery illustrates the value

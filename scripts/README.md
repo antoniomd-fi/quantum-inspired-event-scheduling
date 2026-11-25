@@ -94,3 +94,26 @@ runs an independent audit of every reported value:
 ```powershell
 .\scripts\run_local_qubo_solver_analysis.ps1
 ```
+
+### QAOA Circuit Resource Benchmark
+
+Run the repeated pilot before regenerating the full compilation matrix.
+Both scripts use the archived `results/raw/local_qubo_solver_instances`
+corpus and a local Qiskit Docker image. No cloud account or quantum hardware
+is required.
+
+```bash
+bash scripts/run_qaoa_resource_pilot.sh
+bash scripts/run_qaoa_resource_benchmark.sh
+python analysis/qaoa_resource_benchmark/analyze_qaoa_resources.py
+```
+
+```powershell
+.\scripts\run_qaoa_resource_pilot.ps1
+.\scripts\run_qaoa_resource_benchmark.ps1
+python analysis/qaoa_resource_benchmark/analyze_qaoa_resources.py
+```
+
+The final command can also be run on its own to audit the archived outputs
+and regenerate the summaries with standard-library Python. Raw output
+includes diagnostic wall times, which are expected to vary on reruns.

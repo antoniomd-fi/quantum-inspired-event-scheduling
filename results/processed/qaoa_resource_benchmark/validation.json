@@ -1,0 +1,8 @@
+{
+  "expected_raw_rows": 2400,
+  "instance_depth_topology_rows": 960,
+  "instance_problem_sha256": "41e3ef21c220331493a22a7e4431909ecd9cfd8ba4a07d625bf4490ff37ae6f9",
+  "paired_comparisons": 1200,
+  "passed": true,
+  "successful_raw_rows": 2400
+}
