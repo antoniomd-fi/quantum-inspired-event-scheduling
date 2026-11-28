@@ -307,3 +307,21 @@ The intended interpretation is a hybrid architecture:
 - classical heuristics as the default low-latency path;
 - QUBO-based optimization for selected high-pressure windows;
 - QAOA as small-instance validation of the QUBO-to-quantum-optimizer path.
+
+## Citation
+
+Use [`CITATION.cff`](CITATION.cff) to cite the repository and include the commit
+you used. The thesis references the
+[experimental snapshot at `6728cae`](https://github.com/antoniomd-fi/quantum-inspired-event-scheduling/commit/6728cae56aaf54f61074fcdc435c8f0b89d71130).
+
+## License
+
+- **Software and accompanying documentation:** The original code, scripts,
+  notebooks, and documentation are available under the [MIT License](LICENSE).
+  The MIT identifier in `CITATION.cff` refers to the software.
+- **Experimental outputs:** The original synthetic data, results, and figures
+  under [`results/`](results/) are available under
+  [CC BY 4.0](results/LICENSE.md).
+
+Third-party dependencies and materials remain subject to their respective
+licenses.
